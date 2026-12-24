@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Whale: The Last Timeline</title>
+<meta name="description" content="A team adventure for ten players. The Lantern Whale has gone dark. Ten engineers go back in time, fix five things and wake the whale.">
+<meta property="og:title" content="Lantern Whale: The Last Timeline">
+<meta property="og:description" content="The Lantern Whale has gone dark. Ten engineers go back in time, fix five things and wake the whale.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15132a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='11' ry='12' fill='%23ffc76b'/%3E%3Cpath d='M16 5v24M9 8.500q-4 8.500 0 17M23 8.500q4 8.500 0 17' fill='none' stroke='%2315132a' stroke-width='1.500'/%3E%3Cpath d='M12 4h8M12 30h8' stroke='%23ffc76b' stroke-width='2.500'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+@property --lit { syntax: "<percentage>"; inherits: true; initial-value: 110%; }
+
+:root {
+  color-scheme: dark;
+  --night: #15132a;
+  --room: #1e1b3b;
+  --line: #3a3563;
+  --paper: #fff3dc;
+  --mist: #c3bdd9;
+  --gold: #ffc76b;
+  --blue: #74b7ff;
+  --coral: #ff8166;
+  --sun: #ffd983;
+  --pink: #f5a5d6;
+  --mint: #6fd8cc;
+  --title: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --text: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --wide: 1200px;
+  --side: clamp(20px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font: 500 17px/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+p, dd, .jobs span { text-wrap: pretty; }
+ol, ul { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--title); font-weight: 600; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.4vw, 52px); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+
+.wrap { max-width: calc(var(--wide) + 2 * var(--side)); margin: 0 auto; padding: 0 var(--side); }
+.lead { max-width: 60ch; color: var(--mist); font-size: 18px; }
+
+/* the line at the top */
+.bar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--night) 90%, transparent); backdrop-filter: blur(10px); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 20px/1 var(--title); text-decoration: none; white-space: nowrap; }
+.brand svg { width: 22px; height: 26px; }
+.bar nav { display: flex; gap: clamp(14px, 2.4vw, 30px); }
+.bar nav a { padding: 10px 0; color: var(--mist); font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--gold); }
+
+/* the whale wakes up */
+.wake { position: relative; overflow: hidden; min-height: min(calc(100svh - 60px), 860px); display: grid; align-items: center; }
+.stage { position: absolute; inset: 0; }
+.pic { position: absolute; top: 0; right: 0; height: 100%; min-width: 100%; aspect-ratio: 16 / 9; --lit: 110%; transition: --lit 1.5s cubic-bezier(.35, 0, .2, 1); }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 28%; }
+.pic .bright {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--lit) - 4%), transparent calc(var(--lit) + 4%));
+          mask-image: linear-gradient(to left, #000 calc(var(--lit) - 4%), transparent calc(var(--lit) + 4%));
+}
+.stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(21 19 42 / .94) 0, rgb(21 19 42 / .74) 30%, transparent 54%), linear-gradient(to top, var(--night) 0, transparent 16%); }
+.wake .wrap { position: relative; width: 100%; padding-top: 48px; padding-bottom: 72px; }
+.wake-text { max-width: 500px; }
+.from { color: var(--gold); font-weight: 600; font-size: 15px; }
+h1 { margin-top: 14px; font-size: clamp(52px, 7.4vw, 92px); line-height: .98; letter-spacing: -.02em; }
+.small-title { margin-top: 12px; font: 600 clamp(20px, 2.2vw, 26px)/1.2 var(--title); color: var(--sun); }
+.wake-text > p.story { margin-top: 24px; font-size: 19px; line-height: 1.55; }
+
+.lights { margin-top: 34px; display: flex; align-items: flex-start; gap: 10px; }
+.light {
+  --on: var(--gold);
+  flex: 1 1 0; min-width: 0; padding: 0 0 8px; border: 0; background: none; color: var(--mist); cursor: pointer;
+  font: 600 13px/1.25 var(--text); text-align: center;
+}
+.light svg { display: block; width: 46px; height: 74px; margin: 0 auto 8px; overflow: visible; }
+.light .string { stroke: var(--line); stroke-width: 1.5; }
+.light .skin { fill: #2a2650; stroke: #59527f; stroke-width: 1.5; transition: fill .5s, stroke .5s, filter .5s; }
+.light .rib { fill: none; stroke: #59527f; stroke-width: 1.2; transition: stroke .5s; }
+.light .cap { fill: #59527f; }
+.light text { fill: var(--mist); font: 700 15px var(--text); text-anchor: middle; transition: fill .5s; }
+.light[aria-pressed="true"] { color: var(--paper); }
+.light[aria-pressed="true"] .skin { fill: var(--on); stroke: var(--on); filter: drop-shadow(0 0 12px color-mix(in srgb, var(--on) 70%, transparent)); }
+.light[aria-pressed="true"] .rib { stroke: rgb(21 19 42 / .32); }
+.light[aria-pressed="true"] text { fill: var(--night); }
+.light:hover .skin { stroke: var(--on); }
+.now { min-height: 52px; margin-top: 12px; color: var(--mist); font-size: 16px; }
+.now b { color: var(--paper); font-weight: 600; }
+
+/* the sentence in numbers */
+.count { padding-top: 84px; }
+.count p { font: 600 clamp(28px, 4.2vw, 50px)/1.24 var(--title); letter-spacing: -.012em; max-width: 21ch; }
+.count p span { color: var(--gold); }
+
+/* how a game runs */
+section.block { padding-top: 112px; }
+.steps { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 18px; border-top: 2px solid var(--line); }
+.steps li::before { content: counter(step); display: block; font: 600 22px/1 var(--title); color: var(--gold); }
+.steps h3 { margin-top: 14px; font-size: 23px; }
+.steps p { margin-top: 10px; color: var(--mist); font-size: 16px; }
+
+/* five missions on one string of lanterns */
+.missions { position: relative; margin-top: 60px; }
+.missions::before { content: ""; position: absolute; top: 0; bottom: 0; left: 31px; width: 2px; background: linear-gradient(var(--line) 92%, transparent); }
+.mission { --on: var(--gold); position: relative; display: grid; grid-template-columns: 64px minmax(0, 7fr) minmax(0, 5fr); gap: 0 40px; padding-bottom: 96px; }
+.mission:last-child { padding-bottom: 32px; }
+.bulb { position: relative; width: 64px; }
+.bulb svg { display: block; width: 64px; height: 84px; overflow: visible; }
+.bulb .skin { fill: #2a2650; stroke: #59527f; stroke-width: 1.5; transition: fill .9s, stroke .9s, filter .9s; }
+.bulb .rib { fill: none; stroke: #59527f; stroke-width: 1.2; transition: stroke .9s; }
+.bulb .cap { fill: #59527f; }
+.bulb .back { fill: var(--night); }
+.bulb text { fill: var(--mist); font: 600 24px var(--title); text-anchor: middle; transition: fill .9s; }
+.mission.lit .skin { fill: var(--on); stroke: var(--on); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--on) 60%, transparent)); }
+.mission.lit .rib { stroke: rgb(21 19 42 / .3); }
+.mission.lit text { fill: var(--night); }
+.shot img { border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--room); }
+.shot .rounds { margin-top: 26px; display: grid; gap: 10px; }
+.rounds li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; color: var(--mist); font-size: 16px; line-height: 1.5; }
+.rounds b { color: var(--on); font-weight: 600; }
+.about h3 { font-size: clamp(28px, 2.9vw, 36px); }
+.about .why { margin-top: 10px; font-size: 19px; line-height: 1.45; }
+.about > p.how { margin-top: 14px; color: var(--mist); font-size: 16px; }
+.who { margin-top: 24px; display: grid; gap: 18px; }
+.who dt { font-weight: 700; color: var(--on); }
+.who dd { margin-top: 2px; font-size: 16px; line-height: 1.5; }
+.wrong { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--mist); font-size: 16px; line-height: 1.5; }
+.wrong b { color: var(--paper); font-weight: 600; }
+
+/* one colour for each team, at the top and beside its mission */
+.b1 { --on: var(--blue); } .b2 { --on: var(--coral); } .b3 { --on: var(--sun); } .b4 { --on: var(--pink); } .b5 { --on: var(--mint); }
+
+/* the jigsaw */
+.puzzle { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; align-items: center; }
+.board { position: relative; border-radius: 14px; overflow: hidden; background: var(--room); }
+.board img { aspect-ratio: 16 / 9; object-fit: cover; }
+.board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.board path { fill: transparent; stroke: rgb(255 243 220 / .5); stroke-width: 2.2; transition: fill .25s; }
+.board path:hover { fill: rgb(255 199 107 / .34); }
+.puzzle p + p { margin-top: 16px; }
+.puzzle p { color: var(--mist); }
+.puzzle p:first-child { color: var(--paper); font-size: 19px; line-height: 1.5; }
+
+/* the team */
+.crowd { margin-top: 44px; }
+.crowd img { border-radius: 14px; aspect-ratio: 21 / 10; object-fit: cover; object-position: center 72%; }
+.jobs { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.jobs li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.jobs svg { width: 26px; height: 20px; margin-top: 3px; }
+.jobs b { font-weight: 700; }
+.jobs span { display: block; color: var(--mist); font-size: 16px; line-height: 1.5; }
+
+/* the rules */
+.rules { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
+.rules dt { font: 600 23px/1.25 var(--title); }
+.rules dd { margin-top: 8px; color: var(--mist); max-width: 46ch; }
+
+footer { margin-top: 128px; padding: 36px 0 56px; border-top: 1px solid var(--line); color: var(--mist); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
+footer p { max-width: 62ch; }
+
+@media (max-width: 1080px), (max-aspect-ratio: 6/5) {
+  .wake { display: block; min-height: 0; }
+  .stage { position: relative; inset: auto; height: clamp(270px, 70vw, 760px); overflow: hidden; }
+  .pic { min-width: 0; right: 0; }
+  .stage::after { background: linear-gradient(to top, var(--night) 0, transparent 24%); }
+  .wake .wrap { padding-top: 8px; padding-bottom: 0; }
+  .wake-text { max-width: 640px; }
+}
+@media (max-width: 980px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .mission { grid-template-columns: 64px minmax(0, 1fr); gap: 0 24px; }
+  .mission .bulb { grid-row: 1 / span 2; }
+  .mission .about { grid-column: 2; grid-row: 1; }
+  .mission .shot { grid-column: 2; grid-row: 2; margin-top: 28px; }
+  .puzzle { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .bar .wrap { min-height: 54px; gap: 14px; }
+  .brand { font-size: 17px; }
+  .bar nav { gap: 14px; }
+  .bar nav a { font-size: 14px; }
+  .lights { gap: 4px; }
+  .light { font-size: 12px; }
+  .count { padding-top: 56px; }
+  section.block { padding-top: 84px; }
+  .missions::before { left: 21px; }
+  .mission { grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; padding-bottom: 72px; }
+  .bulb, .bulb svg { width: 44px; }
+  .bulb svg { height: 58px; }
+  .jobs, .rules { grid-template-columns: 1fr; }
+  .crowd img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 460px) {
+  .steps { grid-template-columns: 1fr; }
+  .bar nav a[href="#game"] { display: none; }
+  .rounds li { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pic, .light *, .bulb *, .board path { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hat" viewBox="0 0 26 20"><path d="M3 14.500C3 7.500 7.500 3 13 3s10 4.500 10 11.500z"/><path d="M1 15.500h24v2.200a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z" opacity=".82"/><path d="M11 1.500h4v6h-4z" opacity=".7"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 22 26" aria-hidden="true"><ellipse cx="11" cy="13" rx="9.500" ry="10" fill="#ffc76b"/><path d="M11 3v20M5 5.500q-3.500 7.500 0 15M17 5.500q3.500 7.500 0 15" fill="none" stroke="#15132a" stroke-width="1.200"/><path d="M7 2h8M7 24h8" stroke="#ffc76b" stroke-width="2.200"/></svg>
+      Lantern Whale
+    </a>
+    <nav aria-label="On this page">
+      <a href="#game">The game</a>
+      <a href="#missions">Missions</a>
+      <a href="#jigsaw">Jigsaw</a>
+      <a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="wake" aria-labelledby="name">
+    <div class="stage">
+      <div class="pic" id="pic">
+        <img class="dark" src="img/whale-dark.jpg" width="1920" height="1080" alt="Ten engineers and their Director stand below a giant lantern whale. Its light is out.">
+        <img class="bright" src="img/whale-bright.jpg" width="1920" height="1080" alt="">
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="wake-text">
+        <p class="from">Woh Hup · BCAA Open House</p>
+        <h1 id="name">Lantern Whale</h1>
+        <p class="small-title">The Last Timeline</p>
+        <p class="story">The Lantern Whale has gone dark. Ten engineers go back in time, fix five things and wake the whale.</p>
+        <div class="lights" role="group" aria-label="Five lanterns, one for each team"></div>
+        <p class="now" id="now" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="count wrap">
+    <p>Ten players. Five teams of two. Fifty jigsaw pieces. <span>One whale.</span></p>
+  </div>
+
+  <section class="block wrap" id="game">
+    <h2>How a game runs</h2>
+    <ol class="steps">
+      <li><h3>Meet in the atrium</h3><p>Every player is one engineer with a real job. They walk and fly around the whale and collect coins and treasures.</p></li>
+      <li><h3>Step on the time machine</h3><p>Each pair has its own sign and its own place there. When everybody is ready, the Director sends the five pairs into the past.</p></li>
+      <li><h3>Fix one thing together</h3><p>Each pair has its own mission. One player always knows something that the partner needs, so they have to talk.</p></li>
+      <li><h3>Wake the whale</h3><p>Each pair that comes home lights one part of the whale. The last jigsaw piece wakes it up.</p></li>
+    </ol>
+  </section>
+
+  <section class="block wrap" id="missions">
+    <h2>Five teams, five missions</h2>
+    <p class="lead" style="margin-top:18px">The whale needs its bones, its power and its cooling. Each mission brings back one part of that.</p>
+
+    <div class="missions">
+
+      <article class="mission b1" id="mission-1">
+        <div class="bulb"></div>
+        <div class="shot">
+          <img src="img/mission-1.jpg" width="1440" height="810" loading="lazy" alt="Two engineers with AR glasses in an empty basement. A blue pipe runs into a yellow duct, and a red mark shows the place.">
+          <ol class="rounds">
+            <li><b>Round 1</b> An air duct is in the way.</li>
+            <li><b>Round 2</b> A waste pipe is in the way, and only the partner sees which places are free.</li>
+            <li><b>Round 3</b> Cable trays are in the way, and no gold line shows the way any more.</li>
+          </ol>
+        </div>
+        <div class="about">
+          <h3>The Hidden Clash</h3>
+          <p class="why">The whale’s cooling pipe has no free way.</p>
+          <p class="how">The basement is still empty. AR glasses show the pipes that are planned there, and three places where two of them want the same space.</p>
+          <dl class="who">
+            <div><dt>BIM Engineer</dt><dd>Flies up to each clash, reports it to the partner and builds the new pipe from straight pieces and bends.</dd></div>
+            <div><dt>Technical Engineer</dt><dd>Compares the views from the top, the front and the side, and sends back the sketch that fits.</dd></div>
+          </dl>
+          <p class="wrong"><b>After a mistake:</b> the board shows what is in the way. The player takes the piece out and builds that part again.</p>
+        </div>
+      </article>
+
+      <article class="mission b2" id="mission-2">
+        <div class="bulb"></div>
+        <div class="shot">
+          <img src="img/mission-2.jpg" width="1440" height="810" loading="lazy" alt="A crane lifts red steel ribs over a building site. One engineer stands at the crane desk, the other one gives a sign.">
+          <ol class="rounds">
+            <li><b>Lift 1</b> The ribs of the tail. Both players see the place where the load has to land.</li>
+            <li><b>Lift 2</b> The ribs of the head. A wall hides the place from the driver, so only the arm signs help.</li>
+          </ol>
+        </div>
+        <div class="about">
+          <h3>The Safe Lift</h3>
+          <p class="why">The steel ribs of the whale have to go up.</p>
+          <p class="how">The unfinished whale hangs over the building site. When a load is down, its ribs click into the whale one by one.</p>
+          <dl class="who">
+            <div><dt>Safety Engineer</dt><dd>Closes every open side with barriers and shows the driver the way with arm signs.</dd></div>
+            <div><dt>Construction Engineer</dt><dd>Checks if the crane can carry the load, then steers it from the crane desk.</dd></div>
+          </dl>
+          <p class="wrong"><b>After a mistake:</b> while one side is still open, the crane stays locked. A blinking outline shows where the barrier is missing.</p>
+        </div>
+      </article>
+
+      <article class="mission b3" id="mission-3">
+        <div class="bulb"></div>
+        <div class="shot">
+          <img src="img/mission-3.jpg" width="1440" height="810" loading="lazy" alt="A red truck with switchboards and cable reels on a building site. Two engineers check the delivery.">
+          <ol class="rounds">
+            <li><b>Round 1</b> Count the parts in the drawing and lead the truck across the site.</li>
+            <li><b>Round 2</b> One bridge is low and one is weak. Is the truck tall or heavy?</li>
+            <li><b>Round 3</b> The bridges have numbers now: how high and how heavy can the truck be?</li>
+          </ol>
+        </div>
+        <div class="about">
+          <h3>The Delivery Route</h3>
+          <p class="why">The electrical room waits for its parts.</p>
+          <p class="how">The whale gets its power from this room. The pair orders the right parts and brings them through a busy building site.</p>
+          <dl class="who">
+            <div><dt>Quantity Surveyor</dt><dd>Reads the drawing, counts cable trays, switch boxes and switchboards, and sends the order.</dd></div>
+            <div><dt>Planning Engineer</dt><dd>Turns the arrows on the site map, sends the truck and signs for the delivery.</dd></div>
+          </dl>
+          <p class="wrong"><b>After a mistake:</b> the game says what does not fit, for example that the truck is too tall for this bridge. The player takes the other road.</p>
+        </div>
+      </article>
+
+      <article class="mission b4" id="mission-4">
+        <div class="bulb"></div>
+        <div class="shot">
+          <img src="img/mission-4.jpg" width="1440" height="810" loading="lazy" alt="Sparks fall from a loose cable in an electrical room. One engineer points at it, the other one turns a big switch.">
+          <ol class="rounds">
+            <li><b>Round 1</b> One loose cable, and all meters work.</li>
+            <li><b>Round 2</b> One meter on the board is broken. The partner has to read it in the room.</li>
+            <li><b>Round 3</b> All four meters on the board are broken.</li>
+          </ol>
+        </div>
+        <div class="about">
+          <h3>Spark Hunt</h3>
+          <p class="why">Three cables are loose, so the whale has no light.</p>
+          <p class="how">One rule stands above everything: nobody touches a cable that has power. Each repaired cable fills the whale’s battery a little more.</p>
+          <dl class="who">
+            <div><dt>Facilities Management Engineer</dt><dd>Reads the meters on the power board, stops the unit and says which switches have to be off.</dd></div>
+            <div><dt>QAQC Engineer</dt><dd>Finds the cable by its sparks and its crackle, turns the switches by hand and puts on a new cable end.</dd></div>
+          </dl>
+          <p class="wrong"><b>After a mistake:</b> nothing dangerous happens. The game says what is missing, for example that there is still power on the cable.</p>
+        </div>
+      </article>
+
+      <article class="mission b5" id="mission-5">
+        <div class="bulb"></div>
+        <div class="shot">
+          <img src="img/mission-5.jpg" width="1440" height="810" loading="lazy" alt="Red hot glass fields in the square roof above the unfinished whale. Two engineers look up, one works at a board with number tiles.">
+          <ol class="rounds">
+            <li><b>Round 1</b> Two hot places, and both numbers arrive at the partner.</li>
+            <li><b>Round 2</b> One number does not arrive, so the pair has to ask.</li>
+            <li><b>Round 3</b> Three hot places, no number arrives, and every answer has a price.</li>
+          </ol>
+        </div>
+        <div class="about">
+          <h3>Cool the Atrium</h3>
+          <p class="why">The chillers use the whale’s power.</p>
+          <p class="how">The sun heats the glass roof, so the cooling machines work all day. A cooler roof leaves the power for the whale.</p>
+          <dl class="who">
+            <div><dt>Sustainability Engineer</dt><dd>Slides equal heat tiles together until the board knows how hot the glass is, and sends the number.</dd></div>
+            <div><dt>Architect</dt><dd>Flies to the hot glass and chooses sun shades, special glass or roof vents.</dd></div>
+          </dl>
+          <p class="wrong"><b>After a mistake:</b> the game explains why the answer is too weak or too strong, and the Architect chooses again.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="block wrap" id="jigsaw">
+    <h2>Fifty pieces, one picture</h2>
+    <div class="puzzle">
+      <div class="board" id="board">
+        <img src="img/jigsaw.jpg" width="1920" height="1080" loading="lazy" alt="The finished jigsaw picture: the shining lantern whale over a square pool in the atrium, with the whole team beside the water.">
+      </div>
+      <div>
+        <p>Each player brings five pieces home from the mission and places them on one big board.</p>
+        <p>With the last piece the whale opens its eyes, its colours come back, and its fins and tail start to swim.</p>
+        <p>Then a leaderboard shows the points of the team, and every player gets a passport with their own job and results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="team">
+    <h2>Ten engineers and one Director</h2>
+    <p class="lead" style="margin-top:18px">The game plays the Director. The Director welcomes the players, sends them back in time and helps a pair that is stuck.</p>
+    <figure class="crowd"><img src="img/team.jpg" width="1920" height="1080" loading="lazy" alt="The Director with a white helmet in the middle, five engineers on each side, in green jackets with the Woh Hup logo."></figure>
+    <ul class="jobs" id="jobs"></ul>
+  </section>
+
+  <section class="block wrap" id="young">
+    <h2>Made for 14-year-olds</h2>
+    <dl class="rules">
+      <div><dt>Nobody has to know anything about building</dt><dd>The players have never worked on a building site. The game shows the next step and the button for it.</dd></div>
+      <div><dt>One new thing in each round</dt><dd>The first round shows how it works. Each next round adds one small step.</dd></div>
+      <div><dt>Nobody can do it alone</dt><dd>One player finds the problem, the partner has the answer. Only a pair that talks gets through.</dd></div>
+      <div><dt>A mistake is never the end</dt><dd>The game shows what was wrong, and the player tries again.</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Lantern Whale: The Last Timeline. Woh Hup · BCAA Open House.</p>
+    <p>The story, the place and the problems are made up. The ten jobs are real.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- the five lanterns at the top ---- */
+  var teams = [
+    ['The Hidden Clash', 'Hidden Clash', 'Its cooling pipe has a free way.'],
+    ['The Safe Lift', 'Safe Lift', 'Its steel ribs are up.'],
+    ['The Delivery Route', 'Delivery Route', 'Its electrical room has all parts.'],
+    ['Spark Hunt', 'Spark Hunt', 'Its cables are fixed.'],
+    ['Cool the Atrium', 'Cool the Atrium', 'The roof is cool, and the whale has all its power.']
+  ];
+  var edge = ['-6%', '16%', '25%', '34%', '43%', '110%'];
+  var pic = document.getElementById('pic'), now = document.getElementById('now'), row = document.querySelector('.lights');
+  var lit = 0, clock = 0;
+
+  function lantern(n, w, h) {
+    return '<svg viewBox="0 0 46 74" width="' + w + '" height="' + h + '" aria-hidden="true">' +
+      '<path class="string" d="M23 0v16"/><rect class="cap" x="15" y="15" width="16" height="4" rx="1.500"/><rect class="cap" x="15" y="68" width="16" height="4" rx="1.500"/>' +
+      '<ellipse class="skin" cx="23" cy="43.500" rx="20" ry="25"/><path class="rib" d="M23 18.500v50M11 23.500q-8 20 0 40M35 23.500q8 20 0 40"/><text x="23" y="49">' + n + '</text></svg>';
+  }
+  function show(n) {
+    lit = n;
+    pic.style.setProperty('--lit', edge[n]);
+    Array.prototype.forEach.call(row.children, function (b, i) { b.setAttribute('aria-pressed', i < n ? 'true' : 'false'); });
+    now.innerHTML = n === 0 ? 'The whale is dark. Light the lanterns.' :
+      n === 5 ? '<b>All five teams are back.</b> The whale is awake.' :
+      '<b>' + teams[n - 1][0] + ' is done.</b> ' + teams[n - 1][2];
+  }
+  teams.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'light b' + (i + 1); b.innerHTML = lantern(i + 1, 46, 74) + '<span>' + t[1] + '</span>';
+    b.addEventListener('click', function () { window.clearTimeout(clock); show(lit === i + 1 ? i : i + 1); });
+    row.appendChild(b);
+  });
+  if (calm) { show(5); }
+  else {
+    pic.style.transition = 'none'; show(0); pic.getBoundingClientRect(); pic.style.transition = '';
+    var next = function () { if (lit < 5) { show(lit + 1); clock = window.setTimeout(next, 1250); } };
+    clock = window.setTimeout(next, 1300);
+  }
+
+  /* ---- the string of lanterns beside the missions ---- */
+  var all = document.querySelectorAll('.mission');
+  Array.prototype.forEach.call(all, function (m, i) {
+    m.querySelector('.bulb').innerHTML = '<svg viewBox="0 0 64 84" aria-hidden="true"><ellipse class="back" cx="32" cy="42" rx="31" ry="40"/><rect class="cap" x="22" y="4" width="20" height="5" rx="1.500"/><rect class="cap" x="22" y="75" width="20" height="5" rx="1.500"/>' +
+      '<ellipse class="skin" cx="32" cy="42" rx="27" ry="33"/><path class="rib" d="M32 9v66M16 15q-11 27 0 54M48 15q11 27 0 54"/><text x="32" y="50">' + (i + 1) + '</text></svg>';
+    if (calm || !('IntersectionObserver' in window)) { m.classList.add('lit'); }
+  });
+  if (!calm && 'IntersectionObserver' in window) {
+    var eye = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -32% 0px' });
+    Array.prototype.forEach.call(all, function (m) { eye.observe(m); });
+  }
+
+  /* ---- ten jobs, each with the colour of the helmet ---- */
+  var jobs = [
+    ['BIM Engineer', '', 'Builds the whole building on the computer first, so problems are found early.'],
+    ['Technical Engineer', '#35b257', 'Plans the pipes, power and air systems, so they fit and work together.'],
+    ['Construction Engineer', '#f08a3c', 'Leads the work on site and makes sure it is built as drawn.'],
+    ['Safety Engineer', '#3d8fe0', 'Keeps every worker safe, so everyone goes home well at the end of the day.'],
+    ['Planning Engineer', '#eec64e', 'Plans every job and every delivery on site, so the work finishes on time.'],
+    ['Quantity Surveyor', '#35b3a8', 'Counts every part and its cost, so the project buys just enough and stays on budget.'],
+    ['Facilities Management Engineer', '#33539c', 'Looks after the building after it opens, so power, lights and lifts keep working.'],
+    ['QAQC Engineer', '#ea7d8c', 'Checks the work at every step, so it is built right and safe to use.'],
+    ['Sustainability Engineer', '#eec64e', 'Makes the building use less energy and water, and keeps it cool and green.'],
+    ['Architect', '#f08a3c', 'Designs how the building looks and feels, and how people move through it.']
+  ];
+  document.getElementById('jobs').innerHTML = jobs.map(function (j) {
+    var mark = j[1] ? '<svg aria-hidden="true" fill="' + j[1] + '"><use href="#hat"/></svg>'
+      : '<svg viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="#c3bdd9" stroke-width="2"><circle cx="7" cy="11" r="5"/><circle cx="19" cy="11" r="5"/><path d="M12 10q1-1.500 2 0"/></svg>';
+    return '<li>' + mark + '<div><b>' + j[0] + '</b><span>' + j[2] + '</span></div></li>';
+  }).join('');
+
+  /* ---- the lines of the jigsaw: ten columns, five rows ---- */
+  var W = 1600, H = 900, C = 10, R = 5, cw = W / C, ch = H / R, seed = 7;
+  function coin() { seed = (seed * 16807) % 2147483647; return seed % 2 ? 1 : -1; }
+  function side(ax, ay, bx, by, k) {
+    var dx = bx - ax, dy = by - ay, t = .1, len = Math.min(cw, ch), L = Math.sqrt(dx * dx + dy * dy), nx = -dy / L * len * k, normalY = dx / L * len * k;
+    var p = [[0, 0], [.2, 0], [.5, -t], [.5 - t, t], [.5 - 2 * t, 3 * t], [.5 + 2 * t, 3 * t], [.5 + t, t], [.5, -t], [.8, 0], [1, 0]];
+    return p.map(function (q) { return [ax + dx * q[0] + nx * q[1], ay + dy * q[0] + normalY * q[1]]; });
+  }
+  function draw(p) { var f = function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }; return 'C' + [1, 4, 7].map(function (i) { return f(p[i]) + ',' + f(p[i + 1]) + ',' + f(p[i + 2]); }).join(' '); }
+  var across = [], down = [], r, c;
+  for (r = 0; r <= R; r++) { across[r] = []; for (c = 0; c < C; c++) { across[r][c] = side(c * cw, r * ch, (c + 1) * cw, r * ch, r === 0 || r === R ? 0 : coin()); } }
+  for (r = 0; r < R; r++) { down[r] = []; for (c = 0; c <= C; c++) { down[r][c] = side(c * cw, r * ch, c * cw, (r + 1) * ch, c === 0 || c === C ? 0 : coin()); } }
+  var out = '';
+  for (r = 0; r < R; r++) { for (c = 0; c < C; c++) {
+    out += '<path d="M' + (c * cw) + ' ' + (r * ch) + draw(across[r][c]) + draw(down[r][c + 1]) + draw(across[r + 1][c].slice().reverse()) + draw(down[r][c].slice().reverse()) + 'z"/>';
+  } }
+  document.getElementById('board').insertAdjacentHTML('beforeend', '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + out + '</svg>');
+}());
+</script>
+</body>
+</html>
