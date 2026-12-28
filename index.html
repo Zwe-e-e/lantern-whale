@@ -67,17 +67,24 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
 .bar nav a:hover { color: var(--gold); }
 
 /* the whale wakes up */
-.wake { position: relative; overflow: hidden; min-height: min(calc(100svh - 60px), 860px); display: grid; align-items: center; }
-.stage { position: absolute; inset: 0; }
-.pic { position: absolute; top: 0; right: 0; height: 100%; min-width: 100%; aspect-ratio: 16 / 9; --lit: 110%; transition: --lit 1.5s cubic-bezier(.35, 0, .2, 1); }
-.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 28%; }
+.wake { position: relative; overflow: hidden; min-height: clamp(640px, 45vw, 860px); display: grid; align-items: center; }
+/* The two hall views share a camera. Keep the whale clear of the title,
+   and anchor the crew independently so the full line stays in frame. */
+.stage { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: min(60%, 50% + 108px); aspect-ratio: 4 / 3; overflow: hidden; }
+.pic { position: absolute; inset: 3px auto 3px 0; width: 133.333%; --lit: 110%; transition: --lit 1.5s cubic-bezier(.35, 0, .2, 1); }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.crew { position: absolute; width: 96%; right: 2%; bottom: 6%; z-index: 1; mask-image: linear-gradient(to top, transparent, #000 22%); }
 .pic .bright {
   -webkit-mask-image: linear-gradient(to left, #000 calc(var(--lit) - 4%), transparent calc(var(--lit) + 4%));
           mask-image: linear-gradient(to left, #000 calc(var(--lit) - 4%), transparent calc(var(--lit) + 4%));
 }
-.stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgb(21 19 42 / .94) 0, rgb(21 19 42 / .74) 30%, transparent 54%), linear-gradient(to top, var(--night) 0, transparent 16%); }
+.stage::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--night), transparent 15%),
+              linear-gradient(to bottom, var(--night) 5px, transparent 13%, transparent 65%, var(--night) 94%);
+}
 .wake .wrap { position: relative; width: 100%; padding-top: 48px; padding-bottom: 72px; }
-.wake-text { max-width: 500px; }
+.wake-text { max-width: min(500px, 35.5vw); }
 .from { color: var(--gold); font-weight: 600; font-size: 15px; }
 h1 { margin-top: 14px; font-size: clamp(52px, 7.4vw, 92px); line-height: .98; letter-spacing: -.02em; }
 .small-title { margin-top: 12px; font: 600 clamp(20px, 2.2vw, 26px)/1.2 var(--title); color: var(--sun); }
@@ -160,7 +167,7 @@ section.block { padding-top: 112px; }
 
 /* the team */
 .crowd { margin-top: 44px; }
-.crowd img { border-radius: 14px; aspect-ratio: 21 / 10; object-fit: cover; object-position: center 72%; }
+.crowd img { border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; }
 .jobs { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .jobs li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
 .jobs svg { width: 26px; height: 20px; margin-top: 3px; }
@@ -176,11 +183,16 @@ footer { margin-top: 128px; padding: 36px 0 56px; border-top: 1px solid var(--li
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
 footer p { max-width: 62ch; }
 
+@media (min-width: 1984px) and (min-aspect-ratio: 6/5) {
+  .stage { width: 1100px; right: calc(50% - 992px); mask-image: linear-gradient(to left, transparent, #000 5%); }
+}
+
 @media (max-width: 1080px), (max-aspect-ratio: 6/5) {
   .wake { display: block; min-height: 0; }
-  .stage { position: relative; inset: auto; height: clamp(270px, 70vw, 760px); overflow: hidden; }
-  .pic { min-width: 0; right: 0; }
-  .stage::after { background: linear-gradient(to top, var(--night) 0, transparent 24%); }
+  .stage { position: relative; inset: auto; width: 100%; transform: none; mask-image: none; }
+  .pic { inset-block: 0; }
+  .stage::after { background: linear-gradient(to top, var(--night) 5%, transparent 36%); }
+  .crew { width: 100%; right: 0; }
   .wake .wrap { padding-top: 8px; padding-bottom: 0; }
   .wake-text { max-width: 640px; }
 }
@@ -207,7 +219,6 @@ footer p { max-width: 62ch; }
   .bulb, .bulb svg { width: 44px; }
   .bulb svg { height: 58px; }
   .jobs, .rules { grid-template-columns: 1fr; }
-  .crowd img { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 460px) {
   .steps { grid-template-columns: 1fr; }
@@ -246,9 +257,10 @@ footer p { max-width: 62ch; }
   <section class="wake" aria-labelledby="name">
     <div class="stage">
       <div class="pic" id="pic">
-        <img class="dark" src="img/whale-dark.jpg" width="1920" height="1080" alt="Ten engineers and their Director stand below a giant lantern whale. Its light is out.">
-        <img class="bright" src="img/whale-bright.jpg" width="1920" height="1080" alt="">
+        <img class="dark" src="img/whale-dark.jpg?v=023" width="1920" height="1080" alt="A sleeping lantern whale hangs under the glass roof. Each lantern lights another part of the whale.">
+        <img class="bright" src="img/whale-bright.jpg?v=023" width="1920" height="1080" alt="">
       </div>
+      <img class="crew" src="img/crew.webp" width="2880" height="435" alt="The Director stands between the ten engineers below the whale.">
     </div>
     <div class="wrap">
       <div class="wake-text">
@@ -285,7 +297,7 @@ footer p { max-width: 62ch; }
       <article class="mission b1" id="mission-1">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-1.jpg" width="1440" height="810" loading="lazy" alt="Two engineers with AR glasses in an empty basement. A blue pipe runs into a yellow duct, and a red mark shows the place.">
+          <img src="img/mission-1.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The BIM Engineer points to the marked clash between a cooling pipe and an air duct as the Technical Engineer puts on AR glasses.">
           <ol class="rounds">
             <li><b>Round 1</b> An air duct is in the way.</li>
             <li><b>Round 2</b> A waste pipe is in the way, and only the partner sees which places are free.</li>
@@ -307,7 +319,7 @@ footer p { max-width: 62ch; }
       <article class="mission b2" id="mission-2">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-2.jpg" width="1440" height="810" loading="lazy" alt="A crane lifts red steel ribs over a building site. One engineer stands at the crane desk, the other one gives a sign.">
+          <img src="img/mission-2.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Safety Engineer signals the lift while the Construction Engineer operates the crane above the whale’s steel frame.">
           <ol class="rounds">
             <li><b>Lift 1</b> The ribs of the tail. Both players see the place where the load has to land.</li>
             <li><b>Lift 2</b> The ribs of the head. A wall hides the place from the driver, so only the arm signs help.</li>
@@ -328,7 +340,7 @@ footer p { max-width: 62ch; }
       <article class="mission b3" id="mission-3">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-3.jpg" width="1440" height="810" loading="lazy" alt="A red truck with switchboards and cable reels on a building site. Two engineers check the delivery.">
+          <img src="img/mission-3.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Quantity Surveyor points to a truck carrying cable drums and switchboards while the Planning Engineer checks the route.">
           <ol class="rounds">
             <li><b>Round 1</b> Count the parts in the drawing and lead the truck across the site.</li>
             <li><b>Round 2</b> One bridge is low and one is weak. Is the truck tall or heavy?</li>
@@ -350,7 +362,7 @@ footer p { max-width: 62ch; }
       <article class="mission b4" id="mission-4">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-4.jpg" width="1440" height="810" loading="lazy" alt="Sparks fall from a loose cable in an electrical room. One engineer points at it, the other one turns a big switch.">
+          <img src="img/mission-4.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Facilities Management Engineer points to a sparking cable while the QAQC Engineer turns the switch off.">
           <ol class="rounds">
             <li><b>Round 1</b> One loose cable, and all meters work.</li>
             <li><b>Round 2</b> One meter on the board is broken. The partner has to read it in the room.</li>
@@ -372,7 +384,7 @@ footer p { max-width: 62ch; }
       <article class="mission b5" id="mission-5">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-5.jpg" width="1440" height="810" loading="lazy" alt="Red hot glass fields in the square roof above the unfinished whale. Two engineers look up, one works at a board with number tiles.">
+          <img src="img/mission-5.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Architect points to hot roof panels as the Sustainability Engineer studies the heat tiles.">
           <ol class="rounds">
             <li><b>Round 1</b> Two hot places, and both numbers arrive at the partner.</li>
             <li><b>Round 2</b> One number does not arrive, so the pair has to ask.</li>
@@ -398,7 +410,7 @@ footer p { max-width: 62ch; }
     <h2>Fifty pieces, one picture</h2>
     <div class="puzzle">
       <div class="board" id="board">
-        <img src="img/jigsaw.jpg" width="1920" height="1080" loading="lazy" alt="The finished jigsaw picture: the shining lantern whale over a square pool in the atrium, with the whole team beside the water.">
+        <img src="img/jigsaw.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The completed jigsaw shows the team celebrating beneath the glowing whale as water pours into the atrium.">
       </div>
       <div>
         <p>Each player brings five pieces home from the mission and places them on one big board.</p>
@@ -411,7 +423,7 @@ footer p { max-width: 62ch; }
   <section class="block wrap" id="team">
     <h2>Ten engineers and one Director</h2>
     <p class="lead" style="margin-top:18px">The game plays the Director. The Director welcomes the players, sends them back in time and helps a pair that is stuck.</p>
-    <figure class="crowd"><img src="img/team.jpg" width="1920" height="1080" loading="lazy" alt="The Director with a white helmet in the middle, five engineers on each side, in green jackets with the Woh Hup logo."></figure>
+    <figure class="crowd"><img src="img/team.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The ten engineers and the Director fly together in front of the glowing whale."></figure>
     <ul class="jobs" id="jobs"></ul>
   </section>
 
@@ -447,7 +459,7 @@ footer p { max-width: 62ch; }
     ['Spark Hunt', 'Spark Hunt', 'Its cables are fixed.'],
     ['Cool the Atrium', 'Cool the Atrium', 'The roof is cool, and the whale has all its power.']
   ];
-  var edge = ['-6%', '16%', '25%', '34%', '43%', '110%'];
+  var edge = ['-6%', '43%', '55%', '67%', '81%', '110%'];
   var pic = document.getElementById('pic'), now = document.getElementById('now'), row = document.querySelector('.lights');
   var lit = 0, clock = 0;
 
