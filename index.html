@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lantern Whale: The Last Timeline</title>
-<meta name="description" content="A team adventure for ten players. The Lantern Whale has gone dark. Ten engineers go back in time, fix five things and wake the whale.">
-<meta property="og:title" content="Lantern Whale: The Last Timeline">
-<meta property="og:description" content="The Lantern Whale has gone dark. Ten engineers go back in time, fix five things and wake the whale.">
+<title>Lantern Whale – Mission Restore</title>
+<meta name="description" content="Explore five construction missions for the BCAA Open House. Ten students travel back in time to wake the Lantern Whale.">
+<meta property="og:title" content="Lantern Whale – Mission Restore">
+<meta property="og:description" content="The Lantern Whale has gone dark. Travel back in time with your partner, solve a construction challenge and help wake the whale.">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15132a">
@@ -118,10 +118,63 @@ h1 { margin-top: 14px; font-size: clamp(52px, 7.4vw, 92px); line-height: .98; le
 /* how a game runs */
 section.block { padding-top: 112px; }
 .steps { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: step; }
-.steps li { counter-increment: step; padding-top: 18px; border-top: 2px solid var(--line); }
-.steps li::before { content: counter(step); display: block; font: 600 22px/1 var(--title); color: var(--gold); }
-.steps h3 { margin-top: 14px; font-size: 23px; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; }
+.steps h3::before { content: counter(step) ". "; font: 600 22px/1 var(--title); color: var(--gold); }
+.steps h3 { font-size: 23px; }
 .steps p { margin-top: 10px; color: var(--mist); font-size: 16px; }
+
+/* The eight game captures share one 1960 × 2232 sheet.
+   Each 980 × 558 cell contains a centred 960 × 540 view. */
+.game-heading, .screen-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.game-heading { flex-wrap: wrap; }
+.gallery-link, .board-toggle {
+  padding: 10px 0; border: 0; background: none; color: var(--gold);
+  font: 700 16px/1.4 var(--text); cursor: pointer;
+}
+.gallery-link:hover, .board-toggle:hover { text-decoration: underline; text-underline-offset: 5px; }
+.frame {
+  --col: 0; --row: 0;
+  display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px;
+  background: var(--room) url("img/game-024.jpg") no-repeat;
+  background-size: calc(1960 * 100% / 960) calc(2232 * 100% / 540);
+  background-position: calc((10 + var(--col) * 980) * 100% / 1000) calc((9 + var(--row) * 558) * 100% / 1692);
+}
+.frame:is([data-scene="1"],[data-scene="3"],[data-scene="5"],[data-scene="7"]) { --col: 1; }
+.frame:is([data-scene="2"],[data-scene="3"]) { --row: 1; }
+.frame:is([data-scene="4"],[data-scene="5"]) { --row: 2; }
+.frame:is([data-scene="6"],[data-scene="7"]) { --row: 3; }
+.steps .frame { position: relative; cursor: zoom-in; margin-bottom: 16px; padding: 0; }
+.steps .frame:hover { outline: 2px solid var(--gold); }
+.steps .frame::after {
+  content: "↗"; position: absolute; bottom: 8px; right: 8px; display: grid; place-items: center;
+  width: 30px; height: 30px; background: rgb(21 19 42 / .9); color: var(--paper); border-radius: 50%; font: 600 17px var(--text);
+}
+#screens {
+  margin: auto; padding: 0 16px; width: min(96vw, 1072px, calc(155svh - 120px));
+  max-height: 96svh; color: var(--paper); background: var(--night); border: 1px solid var(--line); border-radius: 18px;
+}
+#screens::backdrop { background: rgb(5 4 16 / .88); }
+html:has(#screens[open]) { overflow: hidden; }
+.screen-bar { padding: 10px 0; gap: 8px; }
+.screen-bar h2 { font-size: clamp(18px, 3vw, 24px); }
+.screen-bar h2 span { white-space: nowrap; color: var(--gold); font: 600 15px var(--text); }
+.screen-bar button {
+  flex: none; width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--paper);
+  background: var(--room); border: 1px solid var(--line); border-radius: 50%; font: 500 25px/1 var(--text);
+}
+.screen-bar button:hover { color: var(--gold); border-color: currentColor; }
+.screen-bar p { text-align: center; font-size: 15px; }
+.screen-bar b { color: var(--gold); white-space: nowrap; margin-right: 8px; }
+.arrival { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-top: 12px; }
+.arrival b { color: var(--gold); font: 600 20px/1.3 var(--title); }
+.arrival time { font-size: 15px; color: var(--mist); font-variant-numeric: tabular-nums; }
+.count .play-status { color: var(--mist); margin-top: 20px; max-width: 65ch; font: 500 17px/1.55 var(--text); letter-spacing: normal; }
+.play-status b { color: var(--paper); }
+.board img:last-of-type { position: absolute; inset: 0; opacity: 0; }
+.board .finish, .board svg { transition: opacity .65s; }
+.board.complete .finish { opacity: 1; }
+.board.complete svg { opacity: 0; pointer-events: none; }
+.board-toggle { margin-top: 10px; }
 
 /* five missions on one string of lanterns */
 .missions { position: relative; margin-top: 60px; }
@@ -220,14 +273,23 @@ footer p { max-width: 62ch; }
   .bulb svg { height: 58px; }
   .jobs, .rules { grid-template-columns: 1fr; }
 }
+@media (max-width: 490px) {
+  html { scroll-padding-top: 96px; }
+  .bar .wrap { flex-direction: column; gap: 0; padding-top: 8px; }
+  .bar nav { width: 100%; gap: 6px; justify-content: space-between; }
+  .bar nav a { padding: 9px 0 10px; }
+  .game-heading { gap: 4px; }
+  .steps { margin-top: 20px; }
+  .screen-bar h2 span { display: block; font-size: 14px; }
+  .screen-bar b { display: block; margin: 0; }
+}
 @media (max-width: 460px) {
   .steps { grid-template-columns: 1fr; }
-  .bar nav a[href="#game"] { display: none; }
   .rounds li { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pic, .light *, .bulb *, .board path { transition: none !important; }
+  .pic, .light *, .bulb *, .board path, .board svg, .board .finish { transition: none !important; }
 }
 </style>
 </head>
@@ -260,14 +322,14 @@ footer p { max-width: 62ch; }
         <img class="dark" src="img/whale-dark.jpg?v=023" width="1920" height="1080" alt="A sleeping lantern whale hangs under the glass roof. Each lantern lights another part of the whale.">
         <img class="bright" src="img/whale-bright.jpg?v=023" width="1920" height="1080" alt="">
       </div>
-      <img class="crew" src="img/crew.webp" width="2880" height="435" alt="The Director stands between the ten engineers below the whale.">
+      <img class="crew" src="img/crew.webp?v=024" width="2880" height="435" alt="The Director faces the camera with ten engineers beneath the whale.">
     </div>
     <div class="wrap">
       <div class="wake-text">
         <p class="from">Woh Hup · BCAA Open House</p>
         <h1 id="name">Lantern Whale</h1>
-        <p class="small-title">The Last Timeline</p>
-        <p class="story">The Lantern Whale has gone dark. Ten engineers go back in time, fix five things and wake the whale.</p>
+        <p class="small-title">Mission Restore</p>
+        <p class="story">The Lantern Whale has gone dark. Travel back in time with your partner, solve a construction challenge and help wake the whale.</p>
         <div class="lights" role="group" aria-label="Five lanterns, one for each team"></div>
         <p class="now" id="now" aria-live="polite"></p>
       </div>
@@ -276,21 +338,54 @@ footer p { max-width: 62ch; }
 
   <div class="count wrap">
     <p>Ten players. Five teams of two. Fifty jigsaw pieces. <span>One whale.</span></p>
+    <p class="play-status"><b>In the current playtest,</b> one student plays on a laptop and the Director takes the partner’s role. <b>For the Open House,</b> the plan is for all five pairs to play together. The full ten-player setup still needs testing.</p>
   </div>
 
   <section class="block wrap" id="game">
-    <h2>How a game runs</h2>
+    <div class="game-heading">
+      <h2>How to play</h2>
+      <button type="button" class="gallery-link" data-open="0" aria-haspopup="dialog">View all 8 game screens <span aria-hidden="true">↗</span></button>
+    </div>
     <ol class="steps">
-      <li><h3>Meet in the atrium</h3><p>Every player is one engineer with a real job. They walk and fly around the whale and collect coins and treasures.</p></li>
-      <li><h3>Step on the time machine</h3><p>Each pair has its own sign and its own place there. When everybody is ready, the Director sends the five pairs into the past.</p></li>
-      <li><h3>Fix one thing together</h3><p>Each pair has its own mission. One player always knows something that the partner needs, so they have to talk.</p></li>
-      <li><h3>Wake the whale</h3><p>Each pair that comes home lights one part of the whale. The last jigsaw piece wakes it up.</p></li>
+      <li>
+        <button type="button" class="frame" data-open="0" data-scene="0" aria-haspopup="dialog" aria-label="Enlarge the time machine scene"></button>
+        <h3>Meet in the atrium</h3>
+        <p>Choose a role and fly up to the whale. Listen for its call. Follow the little whales to your team’s green spot on the time machine.</p>
+      </li>
+      <li>
+        <button type="button" class="frame" data-open="1" data-scene="1" aria-haspopup="dialog" aria-label="Enlarge the arrival on Level 5"></button>
+        <h3>Travel back in time</h3>
+        <p>The Director sends each pair back in a flash of lightning. Watch the dates roll back to the day your part of the job went wrong.</p>
+      </li>
+      <li>
+        <button type="button" class="frame" data-open="6" data-scene="6" aria-haspopup="dialog" aria-label="Enlarge the completed steel frame"></button>
+        <h3>Work as a pair</h3>
+        <p>Your partner can see things you can’t. Call out a reading, send a sketch or guide a crane. Each of you earns five jigsaw pieces.</p>
+      </li>
+      <li>
+        <button type="button" class="frame" data-open="7" data-scene="7" aria-haspopup="dialog" aria-label="Enlarge the return through the portal"></button>
+        <h3>Wake the whale</h3>
+        <p>Step through the gold portal. Each returning pair lights part of the whale. Fit all 50 pieces together to wake it.</p>
+      </li>
     </ol>
   </section>
 
+  <dialog id="screens" aria-labelledby="screen-title" aria-describedby="screen-caption">
+    <div class="screen-bar">
+      <h2 id="screen-title">Game preview <span>· Version 024</span></h2>
+      <button type="button" aria-label="Close preview" data-close autofocus>×</button>
+    </div>
+    <div class="frame" role="img" id="screen-photo"></div>
+    <div class="screen-bar">
+      <button type="button" aria-label="Previous screen" data-move="-1">←</button>
+      <p aria-live="polite" aria-atomic="true" id="screen-caption"></p>
+      <button type="button" aria-label="Next screen" data-move="1">→</button>
+    </div>
+  </dialog>
+
   <section class="block wrap" id="missions">
     <h2>Five teams, five missions</h2>
-    <p class="lead" style="margin-top:18px">The whale needs its bones, its power and its cooling. Each mission brings back one part of that.</p>
+    <p class="lead" style="margin-top:18px">The whale needs a steel frame, power and cooling. Each pair travels to a different point in its construction. The dates and places are part of the story.</p>
 
     <div class="missions">
 
@@ -298,21 +393,22 @@ footer p { max-width: 62ch; }
         <div class="bulb"></div>
         <div class="shot">
           <img src="img/mission-1.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The BIM Engineer points to the marked clash between a cooling pipe and an air duct as the Technical Engineer puts on AR glasses.">
+          <p class="arrival"><b>Basement 3</b><time datetime="2022-03-08T07:45">8 March 2022 · 7:45 am</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> An air duct is in the way.</li>
-            <li><b>Round 2</b> A waste pipe is in the way, and only the partner sees which places are free.</li>
-            <li><b>Round 3</b> Cable trays are in the way, and no gold line shows the way any more.</li>
+            <li><b>Round 2</b> Route around a waste pipe. Only the Technical Engineer sees the gaps.</li>
+            <li><b>Round 3</b> Clear the cable trays without the gold guide line.</li>
           </ol>
         </div>
         <div class="about">
           <h3>The Hidden Clash</h3>
-          <p class="why">The whale’s cooling pipe has no free way.</p>
-          <p class="how">The basement is still empty. AR glasses show the pipes that are planned there, and three places where two of them want the same space.</p>
+          <p class="why">Something blocks the whale’s cooling pipe.</p>
+          <p class="how">Put on the AR glasses to see the planned pipes above the empty basement. Find three clashes and work out a new route.</p>
           <dl class="who">
             <div><dt>BIM Engineer</dt><dd>Flies up to each clash, reports it to the partner and builds the new pipe from straight pieces and bends.</dd></div>
             <div><dt>Technical Engineer</dt><dd>Compares the views from the top, the front and the side, and sends back the sketch that fits.</dd></div>
           </dl>
-          <p class="wrong"><b>After a mistake:</b> the board shows what is in the way. The player takes the piece out and builds that part again.</p>
+          <p class="wrong"><b>Pipe still blocked?</b> The board highlights the clash. Replace just the piece that does not fit.</p>
         </div>
       </article>
 
@@ -320,20 +416,23 @@ footer p { max-width: 62ch; }
         <div class="bulb"></div>
         <div class="shot">
           <img src="img/mission-2.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Safety Engineer signals the lift while the Construction Engineer operates the crane above the whale’s steel frame.">
+          <p class="arrival"><b>Assembly Area</b><time datetime="2023-05-17T10:30">17 May 2023 · 10:30 am</time></p>
           <ol class="rounds">
-            <li><b>Lift 1</b> The ribs of the tail. Both players see the place where the load has to land.</li>
-            <li><b>Lift 2</b> The ribs of the head. A wall hides the place from the driver, so only the arm signs help.</li>
+            <li><b>Lift 1</b> Place the middle section. Both players can see the yellow supports.</li>
+            <li><b>Lift 2</b> Lower the rear section. Only the Safety Engineer can see where it goes.</li>
+            <li><b>Lift 3</b> Guide the head into place. Pause during each gust of wind.</li>
+            <li><b>Lift 4</b> The crane driver places the tail fin without signals.</li>
           </ol>
         </div>
         <div class="about">
           <h3>The Safe Lift</h3>
-          <p class="why">The steel ribs of the whale have to go up.</p>
-          <p class="how">The unfinished whale hangs over the building site. When a load is down, its ribs click into the whale one by one.</p>
+          <p class="why">Build the whale’s steel frame in four lifts.</p>
+          <p class="how">The platform blocks the crane driver’s view. A teammate on the tower can see the landing spot.</p>
           <dl class="who">
-            <div><dt>Safety Engineer</dt><dd>Closes every open side with barriers and shows the driver the way with arm signs.</dd></div>
-            <div><dt>Construction Engineer</dt><dd>Checks if the crane can carry the load, then steers it from the crane desk.</dd></div>
+            <div><dt>Safety Engineer</dt><dd>Closes all four entrances, climbs the tower and signals the first three lifts.</dd></div>
+            <div><dt>Construction Engineer</dt><dd>Checks the weight against the crane chart, then follows the signals using WASD or the arrow keys.</dd></div>
           </dl>
-          <p class="wrong"><b>After a mistake:</b> while one side is still open, the crane stays locked. A blinking outline shows where the barrier is missing.</p>
+          <p class="wrong"><b>Crane locked?</b> Look for the flashing outline and close the gap in the barrier.</p>
         </div>
       </article>
 
@@ -341,21 +440,22 @@ footer p { max-width: 62ch; }
         <div class="bulb"></div>
         <div class="shot">
           <img src="img/mission-3.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Quantity Surveyor points to a truck carrying cable drums and switchboards while the Planning Engineer checks the route.">
+          <p class="arrival"><b>Level 5</b><time datetime="2022-10-21T07:30">21 October 2022 · 7:30 am</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Count the parts in the drawing and lead the truck across the site.</li>
-            <li><b>Round 2</b> One bridge is low and one is weak. Is the truck tall or heavy?</li>
-            <li><b>Round 3</b> The bridges have numbers now: how high and how heavy can the truck be?</li>
+            <li><b>Round 2</b> Ask the Quantity Surveyor if the truck is tall or heavy before choosing a bridge.</li>
+            <li><b>Round 3</b> Check the truck’s height and weight against the limits on each bridge.</li>
           </ol>
         </div>
         <div class="about">
           <h3>The Delivery Route</h3>
-          <p class="why">The electrical room waits for its parts.</p>
+          <p class="why">Get the right parts to the electrical room.</p>
           <p class="how">The whale gets its power from this room. The pair orders the right parts and brings them through a busy building site.</p>
           <dl class="who">
             <div><dt>Quantity Surveyor</dt><dd>Reads the drawing, counts cable trays, switch boxes and switchboards, and sends the order.</dd></div>
             <div><dt>Planning Engineer</dt><dd>Turns the arrows on the site map, sends the truck and signs for the delivery.</dd></div>
           </dl>
-          <p class="wrong"><b>After a mistake:</b> the game says what does not fit, for example that the truck is too tall for this bridge. The player takes the other road.</p>
+          <p class="wrong"><b>Truck stuck?</b> Check the bridge limits and change the route.</p>
         </div>
       </article>
 
@@ -363,21 +463,22 @@ footer p { max-width: 62ch; }
         <div class="bulb"></div>
         <div class="shot">
           <img src="img/mission-4.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Facilities Management Engineer points to a sparking cable while the QAQC Engineer turns the switch off.">
+          <p class="arrival"><b>Electrical Room</b><time datetime="2023-11-09T20:20">9 November 2023 · 8:20 pm</time></p>
           <ol class="rounds">
-            <li><b>Round 1</b> One loose cable, and all meters work.</li>
-            <li><b>Round 2</b> One meter on the board is broken. The partner has to read it in the room.</li>
-            <li><b>Round 3</b> All four meters on the board are broken.</li>
+            <li><b>Round 1</b> Find one loose cable using the working meters.</li>
+            <li><b>Round 2</b> One reading is missing. Ask the QAQC Engineer to check the meter in the room.</li>
+            <li><b>Round 3</b> All four readings are missing. Use your partner’s calls to find the fault.</li>
           </ol>
         </div>
         <div class="about">
           <h3>Spark Hunt</h3>
           <p class="why">Three cables are loose, so the whale has no light.</p>
-          <p class="how">One rule stands above everything: nobody touches a cable that has power. Each repaired cable fills the whale’s battery a little more.</p>
+          <p class="how">Follow the crackle to each loose cable. The game blocks repairs until the power is off. Each repair charges the whale’s battery.</p>
           <dl class="who">
             <div><dt>Facilities Management Engineer</dt><dd>Reads the meters on the power board, stops the unit and says which switches have to be off.</dd></div>
-            <div><dt>QAQC Engineer</dt><dd>Finds the cable by its sparks and its crackle, turns the switches by hand and puts on a new cable end.</dd></div>
+            <div><dt>QAQC Engineer</dt><dd>Reads the meters in the room for the partner, operates the switches and replaces each damaged cable end.</dd></div>
           </dl>
-          <p class="wrong"><b>After a mistake:</b> nothing dangerous happens. The game says what is missing, for example that there is still power on the cable.</p>
+          <p class="wrong"><b>Power still on?</b> Check the switches together before you try the repair again.</p>
         </div>
       </article>
 
@@ -385,21 +486,22 @@ footer p { max-width: 62ch; }
         <div class="bulb"></div>
         <div class="shot">
           <img src="img/mission-5.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The Architect points to hot roof panels as the Sustainability Engineer studies the heat tiles.">
+          <p class="arrival"><b>Glass Roof &amp; Plant Room</b><time datetime="2024-04-25T14:00">25 April 2024 · 2:00 pm</time></p>
           <ol class="rounds">
-            <li><b>Round 1</b> Two hot places, and both numbers arrive at the partner.</li>
-            <li><b>Round 2</b> One number does not arrive, so the pair has to ask.</li>
-            <li><b>Round 3</b> Three hot places, no number arrives, and every answer has a price.</li>
+            <li><b>Round 1</b> Find two hot panels. Both readings reach the Architect.</li>
+            <li><b>Round 2</b> One reading goes missing. Ask your partner for it.</li>
+            <li><b>Round 3</b> Call out three readings and choose a fix for each panel within budget.</li>
           </ol>
         </div>
         <div class="about">
           <h3>Cool the Atrium</h3>
-          <p class="why">The chillers use the whale’s power.</p>
-          <p class="how">The sun heats the glass roof, so the cooling machines work all day. A cooler roof leaves the power for the whale.</p>
+          <p class="why">Cool the roof to free up power for the whale.</p>
+          <p class="how">The Architect spots hot panels on the glass roof. A partner in the plant room measures the heat so they can choose the right fix.</p>
           <dl class="who">
-            <div><dt>Sustainability Engineer</dt><dd>Slides equal heat tiles together until the board knows how hot the glass is, and sends the number.</dd></div>
+            <div><dt>Sustainability Engineer</dt><dd>Combines matching tiles to measure the heat, shares the reading and shuts down each chiller when the roof cools.</dd></div>
             <div><dt>Architect</dt><dd>Flies to the hot glass and chooses sun shades, special glass or roof vents.</dd></div>
           </dl>
-          <p class="wrong"><b>After a mistake:</b> the game explains why the answer is too weak or too strong, and the Architect chooses again.</p>
+          <p class="wrong"><b>Still too hot?</b> Check how much cooling the panel needs and try a different fix.</p>
         </div>
       </article>
 
@@ -409,30 +511,34 @@ footer p { max-width: 62ch; }
   <section class="block wrap" id="jigsaw">
     <h2>Fifty pieces, one picture</h2>
     <div class="puzzle">
-      <div class="board" id="board">
-        <img src="img/jigsaw.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The completed jigsaw shows the team celebrating beneath the glowing whale as water pours into the atrium.">
+      <div>
+        <div class="board" id="board">
+          <img class="day" src="img/jigsaw-day.jpg" width="1920" height="1080" loading="lazy" alt="The 50 pieces show the bright whale above a garden of colourful trees in daylight.">
+          <img class="finish" src="img/jigsaw.jpg?v=024" width="1920" height="1080" loading="lazy" aria-hidden="true" alt="The finished picture at dusk. The whale glows and lanterns shine under the glass roof.">
+        </div>
+        <button id="board-toggle" class="board-toggle" type="button" aria-controls="board">See the finished picture</button>
       </div>
       <div>
-        <p>Each player brings five pieces home from the mission and places them on one big board.</p>
-        <p>With the last piece the whale opens its eyes, its colours come back, and its fins and tail start to swim.</p>
-        <p>Then a leaderboard shows the points of the team, and every player gets a passport with their own job and results.</p>
+        <p>Five pieces per player. Ten per pair. Together, the teams complete one picture above the glass roof.</p>
+        <p>Match the coloured trees and the curves of the whale. When the last piece clicks into place, day turns to dusk and the lanterns glow.</p>
+        <p>Back in the atrium, the whale moves its fins and tail. The team sees its score and each player gets a passport with their role and results.</p>
       </div>
     </div>
   </section>
 
   <section class="block wrap" id="team">
     <h2>Ten engineers and one Director</h2>
-    <p class="lead" style="margin-top:18px">The game plays the Director. The Director welcomes the players, sends them back in time and helps a pair that is stuck.</p>
-    <figure class="crowd"><img src="img/team.jpg?v=023" width="1920" height="1080" loading="lazy" alt="The ten engineers and the Director fly together in front of the glowing whale."></figure>
+    <p class="lead" style="margin-top:18px">The game’s Director welcomes the team, shows them the jigsaw above the roof and helps when a pair gets stuck.</p>
+    <figure class="crowd"><img src="img/team.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Director and ten engineers gather beneath the sleeping whale in the atrium."></figure>
     <ul class="jobs" id="jobs"></ul>
   </section>
 
   <section class="block wrap" id="young">
     <h2>Made for 14-year-olds</h2>
     <dl class="rules">
-      <div><dt>Nobody has to know anything about building</dt><dd>The players have never worked on a building site. The game shows the next step and the button for it.</dd></div>
-      <div><dt>One new thing in each round</dt><dd>The first round shows how it works. Each next round adds one small step.</dd></div>
-      <div><dt>Nobody can do it alone</dt><dd>One player finds the problem, the partner has the answer. Only a pair that talks gets through.</dd></div>
+      <div><dt>No building experience needed</dt><dd>The game shows the next step and the button to use. Press R to follow the little whales or M to open the map.</dd></div>
+      <div><dt>A harder challenge</dt><dd>Try an expert round for a gold star on your passport. In The Safe Lift, earn it on the windy lift.</dd></div>
+      <div><dt>Talk to your partner</dt><dd>One player may see a meter or a landing spot the other cannot see. A few clear words can solve the problem.</dd></div>
       <div><dt>A mistake is never the end</dt><dd>The game shows what was wrong, and the player tries again.</dd></div>
     </dl>
   </section>
@@ -441,7 +547,7 @@ footer p { max-width: 62ch; }
 
 <footer>
   <div class="wrap">
-    <p>Lantern Whale: The Last Timeline. Woh Hup · BCAA Open House.</p>
+    <p>Lantern Whale – Mission Restore. Woh Hup · BCAA Open House.</p>
     <p>The story, the place and the problems are made up. The ten jobs are real.</p>
   </div>
 </footer>
@@ -453,11 +559,11 @@ footer p { max-width: 62ch; }
 
   /* ---- the five lanterns at the top ---- */
   var teams = [
-    ['The Hidden Clash', 'Hidden Clash', 'Its cooling pipe has a free way.'],
-    ['The Safe Lift', 'Safe Lift', 'Its steel ribs are up.'],
-    ['The Delivery Route', 'Delivery Route', 'Its electrical room has all parts.'],
+    ['The Hidden Clash', 'Hidden Clash', 'The cooling pipe now fits.'],
+    ['The Safe Lift', 'Safe Lift', 'The steel frame is complete.'],
+    ['The Delivery Route', 'Delivery Route', 'The parts have arrived.'],
     ['Spark Hunt', 'Spark Hunt', 'Its cables are fixed.'],
-    ['Cool the Atrium', 'Cool the Atrium', 'The roof is cool, and the whale has all its power.']
+    ['Cool the Atrium', 'Cool the Atrium', 'The whale has its power back.']
   ];
   var edge = ['-6%', '43%', '55%', '67%', '81%', '110%'];
   var pic = document.getElementById('pic'), now = document.getElementById('now'), row = document.querySelector('.lights');
@@ -473,7 +579,7 @@ footer p { max-width: 62ch; }
     pic.style.setProperty('--lit', edge[n]);
     Array.prototype.forEach.call(row.children, function (b, i) { b.setAttribute('aria-pressed', i < n ? 'true' : 'false'); });
     now.innerHTML = n === 0 ? 'The whale is dark. Light the lanterns.' :
-      n === 5 ? '<b>All five teams are back.</b> The whale is awake.' :
+      n === 5 ? '<b>All five teams are back.</b> Finish the jigsaw to wake the whale.' :
       '<b>' + teams[n - 1][0] + ' is done.</b> ' + teams[n - 1][2];
   }
   teams.forEach(function (t, i) {
@@ -521,6 +627,58 @@ footer p { max-width: 62ch; }
       : '<svg viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="#c3bdd9" stroke-width="2"><circle cx="7" cy="11" r="5"/><circle cx="19" cy="11" r="5"/><path d="M12 10q1-1.500 2 0"/></svg>';
     return '<li>' + mark + '<div><b>' + j[0] + '</b><span>' + j[2] + '</span></div></li>';
   }).join('');
+
+  /* ---- photographs from the current game build ---- */
+  var captions = [
+    'Lightning strikes as the Director starts the time machine.',
+    'The delivery team arrives on Level 5. The electrical room is still empty.',
+    'The Director shows the team the jigsaw above the roof.',
+    'Spark Hunt begins. The engineers follow the sound of a loose cable.',
+    'The Architect arrives under the glass roof to find the hot panels.',
+    'The Sustainability Engineer checks the heat board in the plant room.',
+    'The crane has placed all four parts of the whale on the yellow supports.',
+    'The pair returns through the portal. The team can now finish the jigsaw.'
+  ];
+  var screens = document.getElementById('screens');
+  var photo = document.getElementById('screen-photo');
+  var caption = document.getElementById('screen-caption');
+  var current = 0;
+  function displayScreen(index) {
+    current = (index + captions.length) % captions.length;
+    photo.dataset.scene = current;
+    photo.setAttribute('aria-label', captions[current]);
+    var count = document.createElement('b');
+    count.textContent = (current + 1) + ' / ' + captions.length;
+    caption.replaceChildren(count, ' ' + captions[current]);
+  }
+  document.querySelectorAll('[data-open]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      displayScreen(Number(button.dataset.open));
+      screens.showModal();
+    });
+  });
+  screens.querySelectorAll('[data-move]').forEach(function (button) {
+    button.addEventListener('click', function () { displayScreen(current + Number(button.dataset.move)); });
+  });
+  screens.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') displayScreen(current + 1);
+    if (e.key === 'ArrowLeft') displayScreen(current - 1);
+  });
+  screens.querySelector('[data-close]').addEventListener('click', function () { screens.close(); });
+  screens.addEventListener('click', function (e) {
+    if (e.target !== screens) return;
+    var rect = screens.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) screens.close();
+  });
+
+  var board = document.getElementById('board');
+  var reveal = document.getElementById('board-toggle');
+  reveal.addEventListener('click', function () {
+    var complete = board.classList.toggle('complete');
+    reveal.textContent = complete ? 'Show the 50 pieces' : 'See the finished picture';
+    board.querySelector('.day').setAttribute('aria-hidden', String(complete));
+    board.querySelector('.finish').setAttribute('aria-hidden', String(!complete));
+  });
 
   /* ---- the lines of the jigsaw: ten columns, five rows ---- */
   var W = 1600, H = 900, C = 10, R = 5, cw = W / C, ch = H / R, seed = 7;

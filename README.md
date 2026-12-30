@@ -1,4 +1,4 @@
-# Lantern Whale: The Last Timeline
+# Lantern Whale – Mission Restore
 
 The website of a team adventure for ten players, made by Woh Hup for the BCAA Open House.
 
