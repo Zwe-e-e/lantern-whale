@@ -110,8 +110,9 @@ h1 { margin-top: 14px; font-size: clamp(52px, 7.4vw, 92px); line-height: .98; le
 .now { min-height: 52px; margin-top: 12px; color: var(--mist); font-size: 16px; }
 .now b { color: var(--paper); font-weight: 600; }
 
-/* the sentence in numbers */
-.count { padding-top: 84px; }
+/* Game overview and opening artwork */
+.count { margin-top: 84px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.count figcaption { margin-top: 10px; text-align: center; font-size: 15px; color: var(--mist); }
 .count p { font: 600 clamp(28px, 4.2vw, 50px)/1.24 var(--title); letter-spacing: -.012em; max-width: 21ch; }
 .count p span { color: var(--gold); }
 
@@ -144,8 +145,10 @@ section.block { padding-top: 112px; }
 .frame:is([data-scene="4"],[data-scene="5"]) { --row: 2; }
 .frame:is([data-scene="6"],[data-scene="7"]) { --row: 3; }
 .steps .frame { position: relative; cursor: zoom-in; margin-bottom: 16px; padding: 0; }
-.steps .frame:hover, .return-photo:hover { outline: 2px solid var(--gold); }
-.steps .frame::after, .return-photo::after {
+.full-photo { position: relative; display: block; border-radius: 14px; cursor: zoom-in; }
+.full-photo img { border-radius: inherit; aspect-ratio: 16 / 9; background: var(--room); }
+.steps .frame:hover, .full-photo:hover { outline: 2px solid var(--gold); }
+.steps .frame::after, .full-photo::after {
   content: "↗"; position: absolute; bottom: 8px; right: 8px; display: grid; place-items: center;
   width: 30px; height: 30px; background: rgb(21 19 42 / .9); color: var(--paper); border-radius: 50%; font: 600 17px var(--text);
 }
@@ -191,7 +194,6 @@ html:has(#screens[open]) { overflow: hidden; }
 .mission.lit .skin { fill: var(--on); stroke: var(--on); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--on) 60%, transparent)); }
 .mission.lit .rib { stroke: rgb(21 19 42 / .3); }
 .mission.lit text { fill: var(--night); }
-.shot img { border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; background: var(--room); }
 .shot .rounds { margin-top: 26px; display: grid; gap: 10px; }
 .rounds li { display: grid; grid-template-columns: 74px 1fr; gap: 14px; color: var(--mist); font-size: 16px; line-height: 1.5; }
 .rounds b { color: var(--on); font-weight: 600; }
@@ -210,8 +212,6 @@ html:has(#screens[open]) { overflow: hidden; }
 /* Back to the atrium */
 .return { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: center; }
 .return .lead { margin-top: 18px; }
-.return-photo { position: relative; display: block; border-radius: 14px; cursor: zoom-in; }
-.return-photo img { border-radius: inherit; }
 
 /* the jigsaw */
 .puzzle { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; align-items: center; }
@@ -261,7 +261,7 @@ footer p { max-width: 62ch; }
   .mission .bulb { grid-row: 1 / span 2; }
   .mission .about { grid-column: 2; grid-row: 1; }
   .mission .shot { grid-column: 2; grid-row: 2; margin-top: 28px; }
-  .return, .puzzle { grid-template-columns: 1fr; gap: 28px; }
+  .count, .return, .puzzle { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -271,7 +271,7 @@ footer p { max-width: 62ch; }
   .bar nav a { font-size: 14px; }
   .lights { gap: 4px; }
   .light { font-size: 12px; }
-  .count { padding-top: 56px; }
+  .count { margin-top: 56px; }
   section.block { padding-top: 84px; }
   .missions::before { left: 21px; }
   .mission { grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; padding-bottom: 72px; }
@@ -312,7 +312,7 @@ footer p { max-width: 62ch; }
       Lantern Whale
     </a>
     <nav aria-label="On this page">
-      <a href="#game">The game</a>
+      <a href="#opening">The game</a>
       <a href="#missions">Missions</a>
       <a href="#jigsaw">Jigsaw</a>
       <a href="#team">Team</a>
@@ -342,9 +342,17 @@ footer p { max-width: 62ch; }
     </div>
   </section>
 
-  <div class="count wrap">
-    <p>Ten players. Five teams of two. Fifty jigsaw pieces. <span>One whale.</span></p>
-    <p class="play-status"><b>In the current playtest,</b> one student plays on a laptop and the Director takes the partner’s role. <b>For the Open House,</b> the plan is for all five pairs to play together. The full ten-player setup still needs testing.</p>
+  <div class="count wrap" id="opening">
+    <div>
+      <p>Ten players. Five teams of two. Fifty jigsaw pieces. <span>One whale.</span></p>
+      <p class="play-status"><b>In the current playtest,</b> one student plays on a laptop and the Director takes the partner’s role. <b>For the Open House,</b> the plan is for all five pairs to play together. The full ten-player setup still needs testing.</p>
+    </div>
+    <figure>
+      <a class="full-photo" href="img/lantern-whale-opening.jpg" target="_blank" rel="noopener" aria-label="Open the Lantern Whale loading screen at full size in a new tab">
+        <img src="img/lantern-whale-opening.jpg" width="1920" height="1080" loading="lazy" alt="A glowing golden whale and five little whales swim above colourful waves against a deep blue background.">
+      </a>
+      <figcaption>Lantern Whale · Game opening screen</figcaption>
+    </figure>
   </div>
 
   <section class="block wrap" id="game">
@@ -398,7 +406,9 @@ footer p { max-width: 62ch; }
       <article class="mission b1" id="mission-1">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-1.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The BIM Engineer points to a pipe clash while the Technical Engineer holds the AR glasses with both hands.">
+          <a class="full-photo" href="img/mission-1.jpg?v=024" target="_blank" rel="noopener" aria-label="Open The Hidden Clash at full size in a new tab">
+            <img src="img/mission-1.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The BIM Engineer points to a pipe clash while the Technical Engineer holds the AR glasses with both hands.">
+          </a>
           <p class="arrival"><b>Basement 3</b><time datetime="2022-03-08T07:45">8 March 2022 · 7:45 am</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> An air duct is in the way.</li>
@@ -421,7 +431,9 @@ footer p { max-width: 62ch; }
       <article class="mission b2" id="mission-2">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-2.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Safety Engineer signals up as the Construction Engineer uses the crane controls to lift the whale’s steel frame.">
+          <a class="full-photo" href="img/mission-2.jpg?v=024" target="_blank" rel="noopener" aria-label="Open The Safe Lift at full size in a new tab">
+            <img src="img/mission-2.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Safety Engineer signals up as the Construction Engineer uses the crane controls to lift the whale’s steel frame.">
+          </a>
           <p class="arrival"><b>Assembly Area</b><time datetime="2023-05-17T10:30">17 May 2023 · 10:30 am</time></p>
           <ol class="rounds">
             <li><b>Lift 1</b> Place the middle section. Both players can see the yellow supports.</li>
@@ -445,7 +457,9 @@ footer p { max-width: 62ch; }
       <article class="mission b3" id="mission-3">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-3.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Quantity Surveyor points to the delivery truck while the Planning Engineer selects a route on the map.">
+          <a class="full-photo" href="img/mission-3.jpg?v=024" target="_blank" rel="noopener" aria-label="Open The Delivery Route at full size in a new tab">
+            <img src="img/mission-3.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Quantity Surveyor points to the delivery truck while the Planning Engineer selects a route on the map.">
+          </a>
           <p class="arrival"><b>Level 5</b><time datetime="2022-10-21T07:30">21 October 2022 · 7:30 am</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Count the parts in the drawing and lead the truck across the site.</li>
@@ -468,7 +482,9 @@ footer p { max-width: 62ch; }
       <article class="mission b4" id="mission-4">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-4.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Facilities Management Engineer points to a sparking cable while the QAQC Engineer grips the switch lever.">
+          <a class="full-photo" href="img/mission-4.jpg?v=024" target="_blank" rel="noopener" aria-label="Open Spark Hunt at full size in a new tab">
+            <img src="img/mission-4.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Facilities Management Engineer points to a sparking cable while the QAQC Engineer grips the switch lever.">
+          </a>
           <p class="arrival"><b>Electrical Room</b><time datetime="2023-11-09T20:20">9 November 2023 · 8:20 pm</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Find one loose cable using the working meters.</li>
@@ -491,7 +507,9 @@ footer p { max-width: 62ch; }
       <article class="mission b5" id="mission-5">
         <div class="bulb"></div>
         <div class="shot">
-          <img src="img/mission-5.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Architect points to the hot roof panels while the Sustainability Engineer points to a tile on the heat board.">
+          <a class="full-photo" href="img/mission-5.jpg?v=024" target="_blank" rel="noopener" aria-label="Open Cool the Atrium at full size in a new tab">
+            <img src="img/mission-5.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Architect points to the hot roof panels while the Sustainability Engineer points to a tile on the heat board.">
+          </a>
           <p class="arrival"><b>Glass Roof &amp; Plant Room</b><time datetime="2024-04-25T14:00">25 April 2024 · 2:00 pm</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Find two hot panels. Both readings reach the Architect.</li>
@@ -519,7 +537,7 @@ footer p { max-width: 62ch; }
       <h2 id="atrium-title">Back to the atrium</h2>
       <p class="lead">The last pair steps through the gold portal. All ten players are back, with one puzzle left to solve.</p>
     </div>
-    <a class="return-photo" href="img/back-to-the-atrium.jpg" target="_blank" rel="noopener" aria-label="Open the full-size Back to the Atrium image in a new tab">
+    <a class="full-photo" href="img/back-to-the-atrium.jpg" target="_blank" rel="noopener" aria-label="Open the full-size Back to the Atrium image in a new tab">
       <img src="img/back-to-the-atrium.jpg" width="1920" height="1080" loading="lazy" alt="Five teammates wave and give a thumbs-up beneath the sleeping whale in the glass atrium.">
     </a>
   </section>
