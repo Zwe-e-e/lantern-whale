@@ -144,8 +144,8 @@ section.block { padding-top: 112px; }
 .frame:is([data-scene="4"],[data-scene="5"]) { --row: 2; }
 .frame:is([data-scene="6"],[data-scene="7"]) { --row: 3; }
 .steps .frame { position: relative; cursor: zoom-in; margin-bottom: 16px; padding: 0; }
-.steps .frame:hover { outline: 2px solid var(--gold); }
-.steps .frame::after {
+.steps .frame:hover, .return-photo:hover { outline: 2px solid var(--gold); }
+.steps .frame::after, .return-photo::after {
   content: "↗"; position: absolute; bottom: 8px; right: 8px; display: grid; place-items: center;
   width: 30px; height: 30px; background: rgb(21 19 42 / .9); color: var(--paper); border-radius: 50%; font: 600 17px var(--text);
 }
@@ -207,6 +207,12 @@ html:has(#screens[open]) { overflow: hidden; }
 /* one colour for each team, at the top and beside its mission */
 .b1 { --on: var(--blue); } .b2 { --on: var(--coral); } .b3 { --on: var(--sun); } .b4 { --on: var(--pink); } .b5 { --on: var(--mint); }
 
+/* Back to the atrium */
+.return { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px; align-items: center; }
+.return .lead { margin-top: 18px; }
+.return-photo { position: relative; display: block; border-radius: 14px; cursor: zoom-in; }
+.return-photo img { border-radius: inherit; }
+
 /* the jigsaw */
 .puzzle { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; align-items: center; }
 .board { position: relative; border-radius: 14px; overflow: hidden; background: var(--room); }
@@ -255,7 +261,7 @@ footer p { max-width: 62ch; }
   .mission .bulb { grid-row: 1 / span 2; }
   .mission .about { grid-column: 2; grid-row: 1; }
   .mission .shot { grid-column: 2; grid-row: 2; margin-top: 28px; }
-  .puzzle { grid-template-columns: 1fr; gap: 28px; }
+  .return, .puzzle { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 760px) {
   body { font-size: 16px; }
@@ -506,6 +512,16 @@ footer p { max-width: 62ch; }
       </article>
 
     </div>
+  </section>
+
+  <section class="block wrap return" id="atrium" aria-labelledby="atrium-title">
+    <div>
+      <h2 id="atrium-title">Back to the atrium</h2>
+      <p class="lead">The last pair steps through the gold portal. All ten players are back, with one puzzle left to solve.</p>
+    </div>
+    <a class="return-photo" href="img/back-to-the-atrium.jpg" target="_blank" rel="noopener" aria-label="Open the full-size Back to the Atrium image in a new tab">
+      <img src="img/back-to-the-atrium.jpg" width="1920" height="1080" loading="lazy" alt="Five teammates wave and give a thumbs-up beneath the sleeping whale in the glass atrium.">
+    </a>
   </section>
 
   <section class="block wrap" id="jigsaw">
