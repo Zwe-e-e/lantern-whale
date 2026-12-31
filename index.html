@@ -112,7 +112,7 @@ h1 { margin-top: 14px; font-size: clamp(52px, 7.4vw, 92px); line-height: .98; le
 
 /* Game overview and opening artwork */
 .count { margin-top: 84px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
-.count figcaption { margin-top: 10px; text-align: center; font-size: 15px; color: var(--mist); }
+.count figcaption { text-align: center; }
 .count p { font: 600 clamp(28px, 4.2vw, 50px)/1.24 var(--title); letter-spacing: -.012em; max-width: 21ch; }
 .count p span { color: var(--gold); }
 
@@ -145,7 +145,10 @@ section.block { padding-top: 112px; }
 .frame:is([data-scene="4"],[data-scene="5"]) { --row: 2; }
 .frame:is([data-scene="6"],[data-scene="7"]) { --row: 3; }
 .steps .frame { position: relative; cursor: zoom-in; margin-bottom: 16px; padding: 0; }
-.full-photo { position: relative; display: block; border-radius: 14px; cursor: zoom-in; }
+.full-photo {
+  position: relative; display: block; width: 100%; padding: 0; border: 0;
+  border-radius: 14px; background: var(--room); cursor: zoom-in;
+}
 .full-photo img { border-radius: inherit; aspect-ratio: 16 / 9; background: var(--room); }
 .steps .frame:hover, .full-photo:hover { outline: 2px solid var(--gold); }
 .steps .frame::after, .full-photo::after {
@@ -160,7 +163,7 @@ section.block { padding-top: 112px; }
 html:has(#screens[open]) { overflow: hidden; }
 .screen-bar { padding: 10px 0; gap: 8px; }
 .screen-bar h2 { font-size: clamp(18px, 3vw, 24px); }
-.screen-bar h2 span { white-space: nowrap; color: var(--gold); font: 600 15px var(--text); }
+#screen-version { white-space: nowrap; color: var(--gold); font: 600 15px var(--text); }
 .screen-bar button {
   flex: none; width: 44px; height: 44px; padding: 0; cursor: pointer; color: var(--paper);
   background: var(--room); border: 1px solid var(--line); border-radius: 50%; font: 500 25px/1 var(--text);
@@ -224,6 +227,21 @@ html:has(#screens[open]) { overflow: hidden; }
 .puzzle p { color: var(--mist); }
 .puzzle p:first-child { color: var(--paper); font-size: 19px; line-height: 1.5; }
 
+/* Ending preview */
+section.finale { padding-top: 0; margin-top: 112px; }
+.finale h2 { margin-top: 10px; }
+.film { position: relative; }
+.play-film {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0;
+  background: transparent; color: var(--paper); cursor: pointer; border-radius: 14px;
+}
+.play-film svg {
+  width: clamp(52px, 6vw, 72px); vertical-align: middle; border-radius: 50%;
+  background: rgb(21 19 42 / .85); border: 2px solid currentColor; box-shadow: 0 2px 18px rgb(0 0 0 / .35);
+}
+.play-film:is(:hover, :focus-visible) svg { color: var(--gold); background: var(--night); }
+.finale video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--room); border-radius: 14px; }
+
 /* the team */
 .crowd { margin-top: 44px; }
 .crowd img { border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -273,6 +291,7 @@ footer p { max-width: 62ch; }
   .light { font-size: 12px; }
   .count { margin-top: 56px; }
   section.block { padding-top: 84px; }
+  section.finale { padding-top: 0; margin-top: 84px; }
   .missions::before { left: 21px; }
   .mission { grid-template-columns: 44px minmax(0, 1fr); gap: 0 16px; padding-bottom: 72px; }
   .bulb, .bulb svg { width: 44px; }
@@ -284,14 +303,21 @@ footer p { max-width: 62ch; }
   .bar .wrap { flex-direction: column; gap: 0; padding-top: 8px; }
   .bar nav { width: 100%; gap: 6px; justify-content: space-between; }
   .bar nav a { padding: 9px 0 10px; }
+  #screens { padding-inline: 0; width: 100%; max-width: 100%; }
+  .screen-bar { padding-inline: 10px; }
   .game-heading { gap: 4px; }
   .steps { margin-top: 20px; }
-  .screen-bar h2 span { display: block; font-size: 14px; }
+  #screen-version:not([hidden]) { display: block; font-size: 14px; }
   .screen-bar b { display: block; margin: 0; }
 }
 @media (max-width: 460px) {
   .steps { grid-template-columns: 1fr; }
   .rounds li { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 3/2) {
+  #screens { width: min(96vw, calc(170svh - 174px)); padding-inline: 8px; max-height: 100svh; }
+  .screen-bar { padding-block: 2px; }
+  .screen-bar p { font-size: 13px; line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -348,10 +374,12 @@ footer p { max-width: 62ch; }
       <p class="play-status"><b>In the current playtest,</b> one student plays on a laptop and the Director takes the partner’s role. <b>For the Open House,</b> the plan is for all five pairs to play together. The full ten-player setup still needs testing.</p>
     </div>
     <figure>
-      <a class="full-photo" href="img/lantern-whale-opening.jpg" target="_blank" rel="noopener" aria-label="Open the Lantern Whale loading screen at full size in a new tab">
+      <button type="button" class="full-photo" data-caption="Lantern Whale · Mission Restore" aria-haspopup="dialog" aria-label="Enlarge loading screen for Lantern Whale · Mission Restore">
         <img src="img/lantern-whale-opening.jpg" width="1920" height="1080" loading="lazy" alt="A glowing golden whale and five little whales swim above colourful waves against a deep blue background.">
-      </a>
-      <figcaption>Lantern Whale · Game opening screen</figcaption>
+      </button>
+      <figcaption>
+        <button type="button" class="gallery-link" data-loading-open aria-haspopup="dialog">View all 7 loading screens <span aria-hidden="true">↗</span></button>
+      </figcaption>
     </figure>
   </div>
 
@@ -386,10 +414,10 @@ footer p { max-width: 62ch; }
 
   <dialog id="screens" aria-labelledby="screen-title" aria-describedby="screen-caption">
     <div class="screen-bar">
-      <h2 id="screen-title">Game preview <span>· Version 024</span></h2>
+      <h2 id="screen-title"><span id="gallery-name">Game preview</span> <span id="screen-version">· Version 024</span></h2>
       <button type="button" aria-label="Close preview" data-close autofocus>×</button>
     </div>
-    <div class="frame" role="img" id="screen-photo"></div>
+    <div id="screen-photo"></div>
     <div class="screen-bar">
       <button type="button" aria-label="Previous screen" data-move="-1">←</button>
       <p aria-live="polite" aria-atomic="true" id="screen-caption"></p>
@@ -406,9 +434,9 @@ footer p { max-width: 62ch; }
       <article class="mission b1" id="mission-1">
         <div class="bulb"></div>
         <div class="shot">
-          <a class="full-photo" href="img/mission-1.jpg?v=024" target="_blank" rel="noopener" aria-label="Open The Hidden Clash at full size in a new tab">
+          <button type="button" class="full-photo" data-caption="The Hidden Clash" aria-haspopup="dialog" aria-label="Enlarge loading screen for The Hidden Clash">
             <img src="img/mission-1.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The BIM Engineer points to a pipe clash while the Technical Engineer holds the AR glasses with both hands.">
-          </a>
+          </button>
           <p class="arrival"><b>Basement 3</b><time datetime="2022-03-08T07:45">8 March 2022 · 7:45 am</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> An air duct is in the way.</li>
@@ -431,9 +459,9 @@ footer p { max-width: 62ch; }
       <article class="mission b2" id="mission-2">
         <div class="bulb"></div>
         <div class="shot">
-          <a class="full-photo" href="img/mission-2.jpg?v=024" target="_blank" rel="noopener" aria-label="Open The Safe Lift at full size in a new tab">
+          <button type="button" class="full-photo" data-caption="The Safe Lift" aria-haspopup="dialog" aria-label="Enlarge loading screen for The Safe Lift">
             <img src="img/mission-2.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Safety Engineer signals up as the Construction Engineer uses the crane controls to lift the whale’s steel frame.">
-          </a>
+          </button>
           <p class="arrival"><b>Assembly Area</b><time datetime="2023-05-17T10:30">17 May 2023 · 10:30 am</time></p>
           <ol class="rounds">
             <li><b>Lift 1</b> Place the middle section. Both players can see the yellow supports.</li>
@@ -457,9 +485,9 @@ footer p { max-width: 62ch; }
       <article class="mission b3" id="mission-3">
         <div class="bulb"></div>
         <div class="shot">
-          <a class="full-photo" href="img/mission-3.jpg?v=024" target="_blank" rel="noopener" aria-label="Open The Delivery Route at full size in a new tab">
+          <button type="button" class="full-photo" data-caption="The Delivery Route" aria-haspopup="dialog" aria-label="Enlarge loading screen for The Delivery Route">
             <img src="img/mission-3.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Quantity Surveyor points to the delivery truck while the Planning Engineer selects a route on the map.">
-          </a>
+          </button>
           <p class="arrival"><b>Level 5</b><time datetime="2022-10-21T07:30">21 October 2022 · 7:30 am</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Count the parts in the drawing and lead the truck across the site.</li>
@@ -482,9 +510,9 @@ footer p { max-width: 62ch; }
       <article class="mission b4" id="mission-4">
         <div class="bulb"></div>
         <div class="shot">
-          <a class="full-photo" href="img/mission-4.jpg?v=024" target="_blank" rel="noopener" aria-label="Open Spark Hunt at full size in a new tab">
+          <button type="button" class="full-photo" data-caption="Spark Hunt" aria-haspopup="dialog" aria-label="Enlarge loading screen for Spark Hunt">
             <img src="img/mission-4.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Facilities Management Engineer points to a sparking cable while the QAQC Engineer grips the switch lever.">
-          </a>
+          </button>
           <p class="arrival"><b>Electrical Room</b><time datetime="2023-11-09T20:20">9 November 2023 · 8:20 pm</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Find one loose cable using the working meters.</li>
@@ -507,9 +535,9 @@ footer p { max-width: 62ch; }
       <article class="mission b5" id="mission-5">
         <div class="bulb"></div>
         <div class="shot">
-          <a class="full-photo" href="img/mission-5.jpg?v=024" target="_blank" rel="noopener" aria-label="Open Cool the Atrium at full size in a new tab">
+          <button type="button" class="full-photo" data-caption="Cool the Atrium" aria-haspopup="dialog" aria-label="Enlarge loading screen for Cool the Atrium">
             <img src="img/mission-5.jpg?v=024" width="1920" height="1080" loading="lazy" alt="The Architect points to the hot roof panels while the Sustainability Engineer points to a tile on the heat board.">
-          </a>
+          </button>
           <p class="arrival"><b>Glass Roof &amp; Plant Room</b><time datetime="2024-04-25T14:00">25 April 2024 · 2:00 pm</time></p>
           <ol class="rounds">
             <li><b>Round 1</b> Find two hot panels. Both readings reach the Architect.</li>
@@ -537,9 +565,9 @@ footer p { max-width: 62ch; }
       <h2 id="atrium-title">Back to the atrium</h2>
       <p class="lead">The last pair steps through the gold portal. All ten players are back, with one puzzle left to solve.</p>
     </div>
-    <a class="full-photo" href="img/back-to-the-atrium.jpg" target="_blank" rel="noopener" aria-label="Open the full-size Back to the Atrium image in a new tab">
+    <button type="button" class="full-photo" data-caption="Back to the Atrium" aria-haspopup="dialog" aria-label="Enlarge loading screen for Back to the Atrium">
       <img src="img/back-to-the-atrium.jpg" width="1920" height="1080" loading="lazy" alt="Five teammates wave and give a thumbs-up beneath the sleeping whale in the glass atrium.">
-    </a>
+    </button>
   </section>
 
   <section class="block wrap" id="jigsaw">
@@ -557,6 +585,25 @@ footer p { max-width: 62ch; }
         <p>Match the coloured trees and the curves of the whale. When the last piece clicks into place, day turns to dusk and the lanterns glow.</p>
         <p>Back in the atrium, the whale moves its fins and tail. The team sees its score and each player gets a passport with their role and results.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="block wrap return finale" id="finale" aria-labelledby="finale-title">
+    <div>
+      <p class="from">Ending preview · 7 seconds</p>
+      <h2 id="finale-title">The whale wakes up</h2>
+      <p class="lead" id="finale-description">Water surges up from the pool. The Lantern Whale glows gold and lifts its fins above the spray.</p>
+    </div>
+    <div class="film">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="img/whale-wakes.jpg"
+             aria-labelledby="finale-title" aria-describedby="finale-description">
+        <source src="video/whale-wakes.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="video/whale-wakes.en.vtt">
+        <a href="video/whale-wakes.mp4">Watch the ending preview</a>
+      </video>
+      <button type="button" class="play-film" aria-label="Play ending preview" hidden>
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path fill="currentColor" d="M23 16L45 30 23 44Z"/></svg>
+      </button>
     </div>
   </section>
 
@@ -676,20 +723,47 @@ footer p { max-width: 62ch; }
   var screens = document.getElementById('screens');
   var photo = document.getElementById('screen-photo');
   var caption = document.getElementById('screen-caption');
+  var covers = document.querySelectorAll('.full-photo');
+  var loading = false;
   var current = 0;
+
   function displayScreen(index) {
-    current = (index + captions.length) % captions.length;
-    photo.dataset.scene = current;
-    photo.setAttribute('aria-label', captions[current]);
+    var total = loading ? covers.length : captions.length;
+    current = (index + total) % total;
+    var label, image;
+    if (loading) {
+      var cover = covers[current];
+      label = cover.dataset.caption;
+      image = cover.querySelector('img').cloneNode();
+      image.loading = 'eager';
+    } else {
+      label = captions[current];
+      image = document.createElement('div');
+      image.className = 'frame';
+      image.dataset.scene = current;
+      image.setAttribute('role', 'img');
+      image.setAttribute('aria-label', label);
+    }
+    photo.replaceChildren(image);
     var count = document.createElement('b');
-    count.textContent = (current + 1) + ' / ' + captions.length;
-    caption.replaceChildren(count, ' ' + captions[current]);
+    count.textContent = (current + 1) + ' / ' + total;
+    caption.replaceChildren(count, ' ' + label);
   }
+
+  function openPreview(index, isLoadingScreen) {
+    loading = isLoadingScreen;
+    document.getElementById('gallery-name').textContent = loading ? 'Loading screens' : 'Game preview';
+    document.getElementById('screen-version').hidden = loading;
+    displayScreen(index);
+    screens.showModal();
+  }
+
+  covers.forEach(function (button, index) {
+    button.addEventListener('click', function () { openPreview(index, true); });
+  });
+  document.querySelector('[data-loading-open]').addEventListener('click', function () { openPreview(0, true); });
   document.querySelectorAll('[data-open]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      displayScreen(Number(button.dataset.open));
-      screens.showModal();
-    });
+    button.addEventListener('click', function () { openPreview(Number(button.dataset.open), false); });
   });
   screens.querySelectorAll('[data-move]').forEach(function (button) {
     button.addEventListener('click', function () { displayScreen(current + Number(button.dataset.move)); });
@@ -704,6 +778,20 @@ footer p { max-width: 62ch; }
     var rect = screens.getBoundingClientRect();
     if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) screens.close();
   });
+
+  // Keep the native controls available without JavaScript and during playback.
+  var film = document.querySelector('.film video');
+  var playFilm = document.querySelector('.play-film');
+  if (film.canPlayType('video/mp4')) {
+    film.controls = false;
+    playFilm.hidden = false;
+    playFilm.addEventListener('click', function () {
+      playFilm.hidden = true;
+      film.controls = true;
+      film.focus({ preventScroll: true });
+      film.play().catch(function () { /* Native controls remain available for a retry. */ });
+    });
+  }
 
   var board = document.getElementById('board');
   var reveal = document.getElementById('board-toggle');
